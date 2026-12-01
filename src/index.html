@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compositor - Strudel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+    <!-- Strudel iframe - https://strudel.cc/technical-manual/project-start/ -->
+     <script src="https://unpkg.com/@strudel/repl@latest" id="strudel-iframe"></script>
+<strudel-editor id="strudel_editor" style="width: 100%; height: 400px;">
+<!--
+setcps(1)
+n("<0 1 2 3 4>*8").scale('G4 minor')
+.s("gm_lead_6_voice")
+.clip(sine.range(.2,.8).slow(8))
+.jux(rev)
+.room(2)
+.sometimes(add(note("12")))
+.lpf(perlin.range(200,20000).slow(4))
+-->
+</strudel-editor>
+    <!-- End Strudel iframe -->
+    <textarea id="strudel-textarea"></textarea>
+<button id="log-button">Log Strudel Editor State</button>   
+</div>
+    <script src="app.js"></script>
+<script>
+    const strudel_editor = document.getElementById('strudel_editor');
+    const textarea = document.getElementById('strudel-textarea');
+    const logButton = document.getElementById('log-button');
+    logButton.addEventListener('click', () => {
+        console.log("================================");
+        textarea.value = strudel_editor.editor.code;
+        strudel_editor.editor.code = 'sound("bd bd sd sd ")';    
+      console.log("Strudel Editor State:", strudel_editor.editor);
+    // Capture all events on strudel_editor
+    for (const prop in strudel_editor.editor) {
+      console.log(`strudel_editor.editor.${prop}: ${strudel_editor.editor[prop]}`);
+    }
+    for (const method in strudel_editor.editor.__proto__) {
+      console.log(`Method: ${method}`);
+    }
+    for (const prop in strudel_editor) {
+      console.log(`strudel_editor.${prop}: ${strudel_editor[prop]}`);
+    }
+    });
+    for (const eventName of ['change', 'input', 'keydown', 'keyup', 'keypress']) {
+      strudel_editor.addEventListener(eventName, (event) => {
+        console.log(`Event: ${eventName}`, event);
+      });
+    }
+</script>
+</body>
+</html>
